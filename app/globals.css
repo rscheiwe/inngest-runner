@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+/* Theme tokens borrowed from media-strategy (HSL triplets), mapped for Tailwind v4. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 0 0% 3.9216%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9216%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9216%;
+  --primary: 225.4286 84% 49.0196%;
+  --primary-foreground: 0 0% 98.0392%;
+  --secondary: 220 13.0435% 90.9804%;
+  --secondary-foreground: 0 0% 9.0196%;
+  --muted: 220 13.0435% 90.9804%;
+  --muted-foreground: 0 0% 45.098%;
+  --accent: 220 13.0435% 90.9804%;
+  --accent-foreground: 0 0% 9.0196%;
+  --destructive: 357.1429 100% 45.2941%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 216 15.625% 87.451%;
+  --input: 216 15.625% 87.451%;
+  --ring: 225.4286 84% 49.0196%;
+  --radius: 0.625rem;
+  --chart-1: 17.8776 100% 48.0392%;
+  --chart-2: 174.8 100% 29.4118%;
+  --chart-3: 195.7143 72.4138% 22.7451%;
+  --chart-4: 43.5294 100% 50%;
+  --chart-5: 36.378 100% 49.8039%;
+
+  /* Doom states (ours, not media-strategy's) */
+  --state-safe: 220 13% 82%;
+  --state-cursed: 357 85% 52%;
+  --state-lifted: 36 100% 50%;
+  --state-doomed: 0 0% 12%;
+  --state-void: 262 50% 58%;
+  --state-debunked: 160 70% 38%;
+  --state-grandma: 330 80% 60%;
+
+  --scrollbar-track: hsl(220 14% 94%);
+  --scrollbar-thumb: hsl(220 10% 76%);
+  --scrollbar-thumb-hover: hsl(220 10% 68%);
+}
+
+.dark {
+  --background: 225 32% 7%;
+  --foreground: 214 40% 92%;
+  --card: 223 26% 12%;
+  --card-foreground: 214 35% 90%;
+  --popover: 223 23% 17%;
+  --popover-foreground: 214 35% 90%;
+  --primary: 221.4035 95.5307% 64.902%;
+  --primary-foreground: 222.8571 41.1765% 13.3333%;
+  --secondary: 224 19% 20%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 223 20% 14%;
+  --muted-foreground: 215 16% 70%;
+  --accent: 218.5714 20.2899% 27.0588%;
+  --accent-foreground: 216 12.1951% 83.9216%;
+  --destructive: 358.8387 100% 69.6078%;
+  --destructive-foreground: 0 0% 98.0392%;
+  --border: 224 19% 24%;
+  --input: 224 19% 24%;
+  --ring: 221.4035 95.5307% 64.902%;
+  --chart-1: 211.6364 100% 78.4314%;
+  --chart-2: 217.3404 91.2621% 59.6078%;
+  --chart-3: 221.5842 86.3248% 54.1176%;
+  --chart-4: 223.75 78.6885% 47.8431%;
+  --chart-5: 226.4789 69.6078% 40%;
+
+  --state-safe: 224 15% 30%;
+  --state-cursed: 358 100% 66%;
+  --state-lifted: 38 100% 58%;
+  --state-doomed: 0 0% 0%;
+  --state-void: 262 70% 72%;
+  --state-debunked: 160 65% 48%;
+  --state-grandma: 330 90% 70%;
+
+  --scrollbar-track: hsl(223 18% 16%);
+  --scrollbar-thumb: hsl(223 10% 38%);
+  --scrollbar-thumb-hover: hsl(223 10% 48%);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-safe: hsl(var(--state-safe));
+  --color-cursed: hsl(var(--state-cursed));
+  --color-lifted: hsl(var(--state-lifted));
+  --color-doomed: hsl(var(--state-doomed));
+  --color-void: hsl(var(--state-void));
+  --color-debunked: hsl(var(--state-debunked));
+  --color-grandma: hsl(var(--state-grandma));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1px solid var(--scrollbar-track);
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* A cursed cell breathes. A doomed cell shakes once. */
+@keyframes doom-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--state-cursed) / 0.55); }
+  50% { box-shadow: 0 0 0 5px hsl(var(--state-cursed) / 0); }
+}
+.doom-pulse { animation: doom-pulse 1.4s ease-in-out infinite; }
+
+@keyframes doom-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px) rotate(-3deg); }
+  40% { transform: translateX(2px) rotate(3deg); }
+  60% { transform: translateX(-1px); }
+}
+.doom-shake { animation: doom-shake 0.4s ease-in-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-pulse, .doom-shake { animation: none; }
+}
